@@ -1,0 +1,9 @@
+base: default.yaml
+
+experiment:
+  name: main
+  seeds: [456, 7, 2032, 1701, 101]
+  skip_test_evaluation: false
+
+training:
+  update_policy: full

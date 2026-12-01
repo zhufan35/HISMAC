@@ -1,0 +1,69 @@
+dataset:
+  name: PAMAP2
+  raw_root: data/PAMAP2/PAMAP2_Dataset
+  processed_dir: data/processed
+  processed_file: data/processed/pamap2_hard_context_39.npz
+  input_channels: 39
+  window_size: 512
+  stride_train: 128
+  stride_eval: 128
+  min_majority_ratio: 0.95
+  preprocessing_seed: 42
+  keep_heart_rate: false
+  missing_sensor:
+    p_full: 0.40
+    p_drop_each: 0.20
+    gaussian_noise_std: 0.03
+
+experiment:
+  seeds: [456, 7, 2032, 1701, 101]
+  skip_test_evaluation: false
+
+model:
+  file: models/hismac.py
+  label: HISMAC
+  mode_dim: 4
+  ec_dim: 64
+  dropout: 0.1
+  dg_neurons: 128
+  dg_tau: 1.5
+  dg_dt: 0.05
+  dg_v_th: 0.08
+  adaptive_threshold: true
+  dg_threshold_beta: 0.02
+  dg_threshold_decay: 0.95
+  dg_refractory_steps: 0
+  spike_count_window: 8
+  membrane_trace: true
+  dg_layernorm: true
+  ec_to_ca3_dim: 0
+  ec_to_ca1_dim: 0
+  ca3_type: gru
+  ca3_hidden: 128
+  ca3_layers: 1
+  ca1_hidden: 96
+  ca1_layers: 2
+  ca1_correction: true
+  ca1_ablation_mode: full
+
+training:
+  epochs: 15
+  batch_size: 32
+  test_batch_size: 64
+  num_workers: 2
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  grad_clip: 1.0
+  update_policy: full
+  random_update_ratio: 0.25
+  aux_mode_weight: 0.10
+  spike_sparsity_weight: 0.001
+  ca1_signal_sparsity_weight: 0.01
+  energy_interval: 0.05
+  measure_energy: true
+  pin_memory: true
+  gpu_index: 0
+
+selective_updating:
+  enabled: false
+  gamma: 0.16

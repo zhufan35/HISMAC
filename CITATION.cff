@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "HISMAC: A Hippocampus-Inspired Spiking Neural Network for Wearable Human Activity Recognition under Incomplete Sensing"
+message: "If you use this code, please cite the HISMAC manuscript."
+type: software
+authors:
+  - name: "HISMAC authors"
+year: 2026
+version: "1.0.0"
+license: MIT
+repository-code: "TO_BE_ADDED_AFTER_GITHUB_RELEASE"

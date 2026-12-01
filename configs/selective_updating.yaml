@@ -1,0 +1,21 @@
+base: main_experiment.yaml
+
+experiment:
+  name: selective_updating
+  seeds: [456, 7, 2032, 1701, 101]
+  skip_test_evaluation: true
+
+training:
+  update_policy: entropy
+  random_update_ratio: 0.2482758620689655
+
+selective_updating:
+  enabled: true
+  gamma: 0.16
+  candidate_gammas: [0.0, 0.04, 0.08, 0.12, 0.16, 0.20, 0.24, 0.28, 0.32, 0.36, 0.40, 0.44, 0.48]
+  selection:
+    metric: validation_macro_f1_fixed12
+    mean_delta_min_pp: -0.5
+    worst_seed_delta_min_pp: -1.5
+    primary_cost: min_mean_optimizer_steps
+    test_used_for_selection: false

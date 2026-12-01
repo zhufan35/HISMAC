@@ -1,0 +1,45 @@
+base: main_experiment.yaml
+
+variants:
+  full:
+    description: Full HISMAC
+  no_auxiliary_loss:
+    description: No degradation-mode auxiliary loss
+    training:
+      aux_mode_weight: 0.0
+  no_spike_regularizer:
+    description: No spike-sparsity regularizer
+    training:
+      spike_sparsity_weight: 0.0
+  rate_only_dg:
+    description: Rate-only DG readout
+    model:
+      file: models/variants/rate_only.py
+  continuous_dg:
+    description: Continuous leaky-state DG control
+    model:
+      file: models/variants/continuous_dg.py
+    training:
+      spike_sparsity_weight: 0.0
+  coarse_only:
+    description: Coarse EC branch only
+    model:
+      file: models/variants/coarse_only.py
+  fine_only:
+    description: Fine EC branch only
+    model:
+      file: models/variants/fine_only.py
+  ca3_meanpool:
+    description: Mean-pool replacement for recurrent CA3
+    model:
+      file: models/variants/ca3_meanpool.py
+  ca1_base_only:
+    description: CA1 base prediction without correction or gate
+    model:
+      file: models/ca1_ablation.py
+      ca1_ablation_mode: base_only
+  ca1_ungated:
+    description: CA1 correction applied without the learned gate
+    model:
+      file: models/ca1_ablation.py
+      ca1_ablation_mode: ungated
